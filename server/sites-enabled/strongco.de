@@ -3,7 +3,7 @@ server {
     client_max_body_size 20M;
     set $cors "";
 
-    if ($http_origin ~* (start\.strongco.de)) {
+    if ($http_origin = "https://start.strongco.de") {
       set $cors "true";
     }
 
@@ -11,7 +11,7 @@ server {
 
       if ($cors = "true") {
         add_header 'Access-Control-Allow-Origin' "$http_origin";
-        add_header 'Access-Control-Allow-Methods' 'GET, POST, DELETE';
+        add_header 'Access-Control-Allow-Methods' 'GET, POST, PATCH, DELETE';
         add_header 'Access-Control-Allow-Credentials' 'true';
         add_header 'Access-Control-Allow-Headers' 'User-Agent,Keep-Alive,Content-Type';
       }
